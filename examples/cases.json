@@ -32,8 +32,12 @@
         ],
         [
           0.5,
-          1.2060453783110545
+          0.9547859244962513
         ]
+      ],
+      "query_coords": [
+        -0.6875,
+        1.0
       ]
     },
     "L2": {
@@ -64,12 +68,16 @@
       "query_rows": [
         [
           0.5,
-          -0.3333333333333333
+          -0.625
         ],
         [
           0.5,
-          0.6666666666666666
+          0.5000000000000001
         ]
+      ],
+      "query_coords": [
+        -0.6875,
+        1.0
       ]
     }
   },
@@ -111,14 +119,18 @@
     "query_rows": [
       [
         1,
-        1,
-        1
+        1.0000000000000002,
+        1.0
       ],
       [
         1,
-        0,
+        8.659560562354934e-17,
         1.4142135623730951
       ]
+    ],
+    "query_coords": [
+      0.125,
+      0.25
     ]
   },
   "contributions": [
@@ -207,12 +219,24 @@
     {
       "energy": 1.4,
       "max_point_error": 0.7,
-      "max_coefficients": 4
+      "max_coefficients": 4,
+      "branches": [
+        "sum",
+        "adjusted",
+        "recombined"
+      ],
+      "sites": "full"
     },
     {
       "energy": 1.4,
       "max_point_error": 0.12,
-      "max_coefficients": 6
+      "max_coefficients": 6,
+      "branches": [
+        "sum",
+        "adjusted",
+        "recombined"
+      ],
+      "sites": "limited"
     }
   ],
   "branch_sources": {

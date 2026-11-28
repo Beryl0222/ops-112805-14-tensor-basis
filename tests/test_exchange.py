@@ -23,3 +23,11 @@ class ExchangeTest(unittest.TestCase):
         self.assertEqual(a["river"], -b["river"])
         self.assertGreater(a["field"] + b["field"], a["field"])
         self.assertNotEqual(d["site_queries"]["full"], d["site_queries"]["limited"])
+        for name, axis in d["bases"].items():
+            self.assertTrue(all(-1 <= x <= 1 for x in axis["query_coords"]))
+            line = np.polynomial.polynomial.polyfit(axis["grid"], np.array(axis["columns"])[:, 1], 1)
+            np.testing.assert_allclose(np.polynomial.polynomial.polyval(axis["query_coords"], line),
+                                       np.array(axis["query_rows"])[:, 1], atol=1e-12)
+        for request in d["requests"]:
+            self.assertTrue(set(request["branches"]) <= set(d["branch_sources"]))
+            self.assertIn(request["sites"], d["site_queries"])
