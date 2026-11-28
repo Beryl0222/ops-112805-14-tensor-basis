@@ -1,0 +1,21 @@
+"""保存在交换资料中的输入关系。"""
+
+import json
+from pathlib import Path
+import unittest
+
+import numpy as np
+
+
+SAMPLE = Path(__file__).resolve().parents[1] / "examples" / "cases.json"
+
+
+class ExchangeTest(unittest.TestCase):
+    def test_sample_contract(self):
+        d = json.loads(SAMPLE.read_text(encoding="utf-8"))
+        self.assertNotEqual(d["bases"]["L1"]["grid"], d["bases"]["L2"]["grid"])
+        self.assertEqual(d["contributions"][0]["base_id"], d["contributions"][1]["base_id"])
+        self.assertEqual(d["contributions"][2]["holes"], [[2,3]])
+        for axis in [*d["bases"].values(),d["longitude"]]:
+            a = np.asarray(axis["columns"])
+            np.testing.assert_allclose(a.T @ np.diag(axis["weights"]) @ a, np.eye(a.shape[1]), atol=1e-12)
