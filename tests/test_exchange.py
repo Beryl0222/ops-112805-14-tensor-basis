@@ -19,3 +19,7 @@ class ExchangeTest(unittest.TestCase):
         for axis in [*d["bases"].values(),d["longitude"]]:
             a = np.asarray(axis["columns"])
             np.testing.assert_allclose(a.T @ np.diag(axis["weights"]) @ a, np.eye(a.shape[1]), atol=1e-12)
+        a,b = d["branch_sources"]["sum"],d["branch_sources"]["adjusted"]
+        self.assertEqual(a["river"], -b["river"])
+        self.assertGreater(a["field"] + b["field"], a["field"])
+        self.assertNotEqual(d["site_queries"]["full"], d["site_queries"]["limited"])

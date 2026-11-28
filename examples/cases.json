@@ -214,5 +214,41 @@
       "max_point_error": 0.12,
       "max_coefficients": 6
     }
-  ]
+  ],
+  "branch_sources": {
+    "sum": {
+      "river": 1,
+      "field": 1
+    },
+    "adjusted": {
+      "river": -1,
+      "field": 0.5
+    },
+    "recombined": {
+      "sum": 1,
+      "adjusted": 1
+    }
+  },
+  "site_queries": {
+    "full": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "limited": [
+      [
+        1,
+        1
+      ]
+    ]
+  }
 }
