@@ -33,11 +33,16 @@
         [
           0.5,
           0.9547859244962513
+        ],
+        [
+          0.5,
+          0.753778361444409
         ]
       ],
       "query_coords": [
         -0.6875,
-        1.0
+        1.0,
+        0.75
       ]
     },
     "L2": {
@@ -73,11 +78,16 @@
         [
           0.5,
           0.5000000000000001
+        ],
+        [
+          0.5,
+          0.3333333333333333
         ]
       ],
       "query_coords": [
         -0.6875,
-        1.0
+        1.0,
+        0.75
       ]
     }
   },
@@ -126,11 +136,17 @@
         1,
         8.659560562354934e-17,
         1.4142135623730951
+      ],
+      [
+        1,
+        0,
+        -1.4142135623730951
       ]
     ],
     "query_coords": [
       0.125,
-      0.25
+      0.25,
+      0.75
     ]
   },
   "contributions": [
@@ -237,6 +253,32 @@
         "recombined"
       ],
       "sites": "limited"
+    },
+    {
+      "branches": [
+        "joined",
+        "patch_only"
+      ],
+      "sites": "patch_edge",
+      "energy": 0.3,
+      "max_point_error": 0.3,
+      "max_coefficients": 9,
+      "common_base_id": "L1",
+      "common_samples": [
+        "uplink-v2"
+      ]
+    },
+    {
+      "branches": [
+        "joined",
+        "patch_only"
+      ],
+      "sites": "patch_edge",
+      "energy": 0.3,
+      "max_point_error": 0.3,
+      "max_coefficients": 9,
+      "common_base_id": "L1",
+      "common_samples": []
     }
   ],
   "branch_sources": {
@@ -251,6 +293,13 @@
     "recombined": {
       "sum": 1,
       "adjusted": 1
+    },
+    "joined": {
+      "river": 1,
+      "patch": 1
+    },
+    "patch_only": {
+      "patch": 1
     }
   },
   "site_queries": {
@@ -273,6 +322,48 @@
         1,
         1
       ]
+    ],
+    "patch_edge": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        2
+      ]
     ]
+  },
+  "common_samples": {
+    "uplink-v2": {
+      "source": "patch",
+      "base_id": "L1",
+      "grid_values": [
+        [
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          3,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          null
+        ]
+      ],
+      "holes": [
+        [
+          2,
+          3
+        ]
+      ]
+    }
   }
 }

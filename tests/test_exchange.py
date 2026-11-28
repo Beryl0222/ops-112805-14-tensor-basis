@@ -31,3 +31,15 @@ class ExchangeTest(unittest.TestCase):
         for request in d["requests"]:
             self.assertTrue(set(request["branches"]) <= set(d["branch_sources"]))
             self.assertIn(request["sites"], d["site_queries"])
+        common, absent = d["requests"][-2:]
+        self.assertEqual(common["branches"], absent["branches"])
+        self.assertFalse(absent["common_samples"])
+        record = d["common_samples"][common["common_samples"][0]]
+        patch = next(source for source in d["contributions"] if source["id"] == record["source"])
+        self.assertNotEqual(patch["base_id"], record["base_id"])
+        axis = d["bases"][record["base_id"]]
+        for x, y in record["holes"]:
+            self.assertIsNone(record["grid_values"][x][y])
+            site = [axis["query_coords"].index(axis["grid"][x]),
+                    d["longitude"]["query_coords"].index(d["longitude"]["grid"][y])]
+            self.assertIn(site, d["site_queries"][common["sites"]])
